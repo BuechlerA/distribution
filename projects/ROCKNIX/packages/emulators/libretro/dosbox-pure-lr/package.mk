@@ -10,6 +10,9 @@ PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain retroarch"
 PKG_LONGDESC="A port of DOSBox to libretro"
 
+# The Makefile treats any host with /Applications as macOS.
+PKG_MAKE_OPTS_TARGET="ISMAC="
+
 makeinstall_target() {
   mkdir -p ${INSTALL}/usr/lib/libretro
     cp -a dosbox_pure_libretro.so ${INSTALL}/usr/lib/libretro
